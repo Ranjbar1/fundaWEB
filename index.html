@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>به زودی | عبیر</title>
+    <!-- Google Fonts: Vazirmatn for Persian, Playfair Display for English accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Vazirmatn:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* CSS Variables based on the warm, earthy premium vibe */
+      :root {
+        --bg-color: #f4ebd9; /* Warm beige */
+        --text-main: #3e2e22; /* Deep earthy brown */
+        --text-light: #6b5a4e;
+        --accent-color: #a65d35; /* Terracotta / Burnt Orange */
+        --accent-hover: #854626;
+        --card-bg: #ebdcc8;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        font-family: "Vazirmatn", sans-serif;
+        line-height: 1.7;
+        min-height: 100vh;
+        display: flex;
+        overflow-y: auto;
+        overflow-x: hidden;
+        flex-direction: column;
+        /* Subtle noise texture for premium feel */
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+      }
+
+      /* Typography */
+      .serif-en {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        letter-spacing: 1px;
+      }
+
+      h1 {
+        font-size: 3.2rem;
+        font-weight: 600;
+        margin-bottom: 1.2rem;
+        line-height: 1.3;
+        color: var(--text-main);
+      }
+
+      p {
+        font-size: 1.15rem;
+        color: var(--text-light);
+        max-width: 620px;
+        margin: 0 auto 2.5rem auto;
+        font-weight: 300;
+        text-align: center;
+      }
+
+      /* Layout */
+      .container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        /* justify-content: center; */
+        align-items: center;
+        text-align: center;
+        padding-block: 2rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Brand Mark */
+      .brand {
+        margin-bottom: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .brand-fa {
+        font-family: "Vazirmatn", sans-serif;
+        font-size: 2.4rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: var(--text-main);
+      }
+
+      .brand-en {
+        font-family: "Playfair Display", serif;
+        font-size: 0.9rem;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        color: var(--accent-color);
+        font-weight: 600;
+      }
+
+      .brand-divider {
+        width: 50px;
+        height: 1px;
+        background-color: var(--text-main);
+        opacity: 0.4;
+        margin-top: 12px;
+      }
+      /* Premium Image Styling */
+      .premium-image-wrapper {
+        width: 100%;
+        max-width: 720px;
+        margin: 2.5rem auto;
+        position: relative;
+        /* Soft premium shadow & rounded corners matching the ABIER vibe */
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow:
+          0 25px 50px -12px rgba(62, 46, 34, 0.25),
+          0 0 0 1px rgba(166, 93, 53, 0.08);
+      }
+
+      .premium-image {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        object-fit: cover;
+        /* Warm sepia filter to blend with the earthy beige background */
+        filter: sepia(0.15) contrast(1.02) saturate(1.05);
+        transition:
+          transform 0.8s ease,
+          filter 0.8s ease;
+      }
+
+      .premium-image-wrapper:hover .premium-image {
+        transform: scale(1.02);
+        filter: sepia(0.05) contrast(1.05) saturate(1.1);
+      }
+
+      /* Responsive tweaks */
+      @media (max-width: 768px) {
+        .premium-image-wrapper {
+          margin: 1.8rem auto;
+          border-radius: 3px;
+          box-shadow: 0 15px 30px -10px rgba(62, 46, 34, 0.2);
+        }
+      }
+      /* Subtitle */
+      .subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+
+      /* Newsletter / Notify Form */
+      .notify-form {
+        display: flex;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        background: transparent;
+        border-bottom: 1px solid var(--text-light);
+        padding-bottom: 8px;
+        transition: border-color 0.3s ease;
+      }
+
+      .notify-form:focus-within {
+        border-bottom-color: var(--accent-color);
+      }
+
+      .notify-form input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 10px 0;
+        font-family: "Vazirmatn", sans-serif;
+        font-size: 1rem;
+        color: var(--text-main);
+        text-align: right;
+      }
+
+      .notify-form input::placeholder {
+        color: #998a7d;
+        font-weight: 300;
+      }
+
+      .notify-form button {
+        background: transparent;
+        border: none;
+        color: var(--accent-color);
+        font-family: "Vazirmatn", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 10px 20px 10px 0;
+        transition:
+          color 0.3s ease,
+          transform 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .notify-form button:hover {
+        color: var(--accent-hover);
+        transform: translateX(-5px);
+      }
+
+      /* Footer */
+      .footer {
+        position: relative; /* was absolute */
+        margin-top: 2rem;
+        padding-bottom: 20px;
+        width: 100%;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--text-light);
+        z-index: 2;
+      }
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        margin-bottom: 12px;
+      }
+
+      .social-links a {
+        color: var(--text-main);
+        text-decoration: none;
+        transition: color 0.3s;
+        display: inline-flex;
+      }
+
+      .social-links a:hover {
+        color: var(--accent-color);
+      }
+
+      /* Decorative Abstract Elements */
+      .decor {
+        position: absolute;
+        z-index: 1;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      .decor-top-left {
+        top: -60px;
+        left: -60px;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(
+          circle,
+          rgba(166, 93, 53, 0.18) 0%,
+          rgba(244, 235, 217, 0) 70%
+        );
+      }
+
+      .decor-bottom-right {
+        bottom: -120px;
+        right: -60px;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(
+          circle,
+          rgba(107, 90, 78, 0.12) 0%,
+          rgba(244, 235, 217, 0) 70%
+        );
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.1rem;
+        }
+        p {
+          font-size: 1rem;
+          padding: 0 10px;
+        }
+        .brand-fa {
+          font-size: 2rem;
+        }
+        .brand {
+          margin-bottom: 1.8rem;
+        }
+        .notify-form {
+          flex-direction: column;
+          border-bottom: none;
+          align-items: center;
+          gap: 15px;
+        }
+        .notify-form input {
+          border-bottom: 1px solid var(--text-light);
+          width: 100%;
+          text-align: center;
+          padding: 12px 0;
+        }
+        .notify-form button {
+          padding: 12px 28px;
+          border: 1px solid var(--text-main);
+          border-radius: 50px;
+          width: fit-content;
+        }
+        .notify-form button:hover {
+          background: var(--text-main);
+          color: var(--bg-color);
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Decorations -->
+    <div class="decor decor-top-left"></div>
+    <div class="decor decor-bottom-right"></div>
+
+    <div class="container">
+      <!-- Brand Mark -->
+      <div class="brand">
+        <span class="brand-fa">عبیر</span>
+        <span class="brand-en">ABIER</span>
+        <span class="brand-divider"></span>
+      </div>
+
+      <!-- Main Content -->
+
+      <div class="subtitle">به زودی...</div>
+      <h1>فروشگاه اینترنتی عبیر<br />در حال آماده‌سازی است</h1>
+      <div class="premium-image-wrapper">
+        <img
+          src="Abier Natural Fragrance Collection.png.jpeg"
+          alt="عبیر - عطرهای طبیعی"
+          class="premium-image"
+        />
+      </div>
+
+      <p>
+        ما در حال چیدن جزئیات برای خلق یک تجربه خرید متفاوت و لوکس هستیم. به
+        زودی می‌توانید از میان مجموعه‌ای از عطرهای خاص و بی‌نظیر، فضای خود را
+        شخصی‌سازی کنید.
+      </p>
+
+      <!-- Email Capture Form -->
+      <form
+        class="notify-form"
+        onsubmit="
+          event.preventDefault();
+          alert(
+            'با تشکر! ایمیل شما ثبت شد و به محض افتتاح به شما اطلاع خواهیم داد.',
+          );
+        "
+      >
+        <button type="submit">اطلاع به من &larr;</button>
+        <input type="email" placeholder="ایمیل خود را وارد کنید" required />
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="social-links">
+        <a href="#" aria-label="Instagram">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="#" aria-label="Telegram">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21.5 2L2.5 9.5l6 2.5 2.5 6 3.5-6 7-10z"></path>
+            <path d="M8.5 12l10-7-4 10"></path>
+          </svg>
+        </a>
+      </div>
+      <div>© 2024 عبیر (ABIER). تمامی حقوق محفوظ است.</div>
+    </div>
+  </body>
+</html>
